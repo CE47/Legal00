@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethical Hacking Scenarios: Legal & Professional Boundaries</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .presentation-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            padding: 60px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Title Slide */
+        .title-slide {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            text-align: center;
+        }
+
+        .title-slide h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .title-slide .subtitle {
+            font-size: 1.8rem;
+            color: #94a3b8;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .title-slide .activity-badge {
+            display: inline-block;
+            background: rgba(96, 165, 250, 0.15);
+            border: 2px solid #60a5fa;
+            color: #60a5fa;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .title-slide .instructions {
+            margin-top: 60px;
+            max-width: 700px;
+            background: rgba(30, 41, 59, 0.7);
+            padding: 30px;
+            border-radius: 16px;
+            border-left: 4px solid #f472b6;
+        }
+
+        .title-slide .instructions h3 {
+            color: #f472b6;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .title-slide .instructions ul {
+            text-align: left;
+            list-style: none;
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #cbd5e1;
+        }
+
+        .title-slide .instructions li:before {
+            content: "▸ ";
+            color: #f472b6;
+            font-weight: bold;
+        }
+
+        /* Scenario Slide */
+        .scenario-slide {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+        }
+
+        .slide-header {
+            position: absolute;
+            top: 40px;
+            left: 60px;
+            right: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .scenario-badge {
+            background: #f59e0b;
+            color: #1e1b4b;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .slide-counter {
+            color: #94a3b8;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .scenario-content {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .scenario-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .scenario-details {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .scenario-details .context {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #e2e8f0;
+            margin-bottom: 30px;
+        }
+
+        .scenario-details .context strong {
+            color: #fbbf24;
+        }
+
+        .scenario-details .discussion-prompt {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin-top: 30px;
+        }
+
+        .scenario-details .discussion-prompt h4 {
+            color: #fbbf24;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .scenario-details .discussion-prompt p {
+            color: #fcd34d;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        /* Answer Slide */
+        .answer-slide {
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+        }
+
+        .answer-badge {
+            background: #34d399;
+            color: #064e3b;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .answer-content {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .answer-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+
+        .legal-box, .avoid-box {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .legal-box h3 {
+            color: #f87171;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legal-box h3:before {
+            content: "⚖️";
+        }
+
+        .avoid-box h3 {
+            color: #34d399;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avoid-box h3:before {
+            content: "✓";
+            background: #34d399;
+            color: #064e3b;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .legal-box p, .avoid-box p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #d1fae5;
+        }
+
+        .law-reference {
+            display: inline-block;
+            background: rgba(248, 113, 113, 0.2);
+            color: #fca5a5;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            border: 1px solid rgba(248, 113, 113, 0.3);
+        }
+
+        /* Navigation */
+        .nav-controls {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.9);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 2px solid #475569;
+            color: #e2e8f0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            background: #334155;
+            border-color: #60a5fa;
+            transform: scale(1.1);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 4px;
+            background: #334155;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #60a5fa, #a78bfa);
+            transition: width 0.3s;
+        }
+
+        .slide-hint {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #64748b;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Closing Slide */
+        .closing-slide {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            text-align: center;
+        }
+
+        .closing-slide h2 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .closing-slide p {
+            font-size: 1.5rem;
+            color: #94a3b8;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .key-takeaways {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+        }
+
+        .takeaway-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .takeaway-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .takeaway-card h4 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .takeaway-card p {
+            font-size: 1rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+            }
+            .title-slide h1 { font-size: 2.5rem; }
+            .scenario-content h2 { font-size: 2rem; }
+            .key-takeaways { grid-template-columns: 1fr; }
+            .nav-controls { bottom: 20px; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .active .scenario-content,
+        .active .answer-content,
+        .active .title-slide > * {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+    <!-- Slide 1: Title -->
+    <div class="slide active title-slide">
+        <div class="activity-badge">Interactive Activity</div>
+        <h1>Ethical Hacking<br>Legal Boundaries</h1>
+        <p class="subtitle">20 Real-World Scenarios & Legal Implications<br>Philippine Cybersecurity Context</p>
+        
+        <div class="instructions">
+            <h3>How to Use This Activity</h3>
+            <ul>
+                <li>Each scenario is presented for group discussion</li>
+                <li>Teams identify legal issues and proper protocols</li>
+                <li>Click "Next" to reveal the correct legal implications</li>
+                <li>Discuss how the situation could have been prevented</li>
+                <li>Compare your answers with the recommended solutions</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Scenario 1 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 1</span>
+            <span class="slide-counter">2 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Testing Without a Formal Contract</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> An ethical hacker meets a friend for lunch at a local café. The friend recently launched a tech startup and casually mentions, "Hey, since you're the security expert, could you quickly check if our website is secure?" The hacker agrees informally, assuming it's a favor between friends. That afternoon, the hacker runs automated scans, identifies a SQL injection vulnerability, and successfully accesses the backend admin panel to confirm the severity. No written agreement was signed, no scope was defined, and no authorization documentation exists.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The startup's website processes customer registrations and stores email addresses. The hacker briefly viewed the user database to confirm the depth of access. The friend is grateful, but the startup has other co-founders who were not consulted.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>What makes this illegal despite the friendly intent? Who could press charges? What documentation should have been in place before the first scan was run?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 1 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">3 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 1: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>This constitutes <strong>Unauthorized Access</strong> under Section 4(a) of the Cybercrime Prevention Act (RA 10175). Even with verbal intent to help, accessing a computer system without explicit written permission is illegal. The absence of a formal contract means the hacker has no legal defense if the startup's other founders or investors decide to pursue legal action. Viewing the user database may also trigger data privacy violations under RA 10173.</p>
+                <span class="law-reference">RA 10175 - Cybercrime Prevention Act</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p>Always obtain <strong>explicit written consent</strong> and a formal <strong>Penetration Testing Agreement</strong> before touching any system. The agreement must be signed by an authorized representative (someone with legal authority to permit testing), define the exact scope of systems, specify testing methodologies, include liability waivers, and establish data handling protocols. Even for "friendly" tests, treat every engagement with professional formality.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 2 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 2</span>
+            <span class="slide-counter">4 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Exploring an Out-of-Scope Subdomain</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> During an authorized penetration test on <code>api.company.com</code>, the hacker performs reconnaissance and discovers an interesting development subdomain: <code>dev.company.com</code>. Although this subdomain was explicitly excluded from the Rules of Engagement (ROE), it appears to contain a pre-production version of the API with weaker security controls. The hacker justifies testing it by thinking, "I'm just being thorough," and "The client will appreciate me finding this before a real attacker does." They proceed to run vulnerability scans and exploit a critical flaw in the dev environment.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The dev environment contains production data dumps for testing purposes. The hacker exfiltrates a sample dataset to include in their report as "proof of impact."
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>Does "being thorough" excuse exceeding the agreed scope? What are the risks of testing systems not explicitly authorized? How should the hacker have handled this discovery?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 2 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">5 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 2: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>This is a clear violation of the <strong>Scope of Testing</strong> defined in the Rules of Engagement (ROE). Under RA 10175, this is still considered unauthorized access because the specific system was not approved. The ROE functions as your legal shield; once you step outside its boundaries, you lose protection. Exfiltrating data from the dev environment compounds the violation by adding data theft/interference charges under Section 4(c).</p>
+                <span class="law-reference">RA 10175 - Section 4(a) & 4(c)</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p><strong>Stay strictly within the scope</strong> defined in the ROE at all times. If a new or interesting target is discovered during reconnaissance, document the finding and immediately request an amendment to the written agreement before proceeding. Do not let curiosity or the desire to "over-deliver" override legal boundaries. Remember: the client cannot authorize testing of systems they do not own or control, and authorization must be explicit, not assumed.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 3 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 3</span>
+            <span class="slide-counter">6 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Accidental Data Deletion</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> While testing a web application's database for SQL injection vulnerabilities, the ethical hacker crafts a time-based blind SQL injection payload. Due to a typo in the payload syntax, the injected command is interpreted as a DROP TABLE operation instead of a SELECT statement. The <code>customer_orders</code> table is permanently deleted from the production database. The application immediately crashes, and the e-commerce platform loses 8 hours of transactional data before backups can be restored.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The test was conducted during a promotional sale period. The client estimates revenue loss at ₱2.3 million. The ROE did not specify whether testing should occur in production or staging environments.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>Who bears liability for the damages? Does the presence of an ROE protect the tester? What testing methodologies should have been used to prevent this?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 3 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">7 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 3: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>This falls under <strong>Data Interference</strong> (Section 4(c)) of RA 10175, which prohibits the unauthorized modification, alteration, or damage of digital data. Even though accidental, the hacker could face criminal charges and <strong>civil liability</strong> for financial losses. The lack of explicit environment specification in the ROE weakens the hacker's defense, as courts may interpret this as negligence. Additionally, if customer data was affected, the Data Privacy Act (RA 10173) notification requirements may apply.</p>
+                <span class="law-reference">RA 10175 - Section 4(c) | RA 10173 - Data Privacy Act</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p>Use <strong>non-destructive testing methodologies</strong> whenever possible. Always verify whether you are testing in production or staging environments—if uncertain, assume production and act accordingly. Ensure the contract includes <strong>indemnification clauses</strong> to mitigate risks of accidental damage, but do not rely on them as a license for carelessness. Maintain professional liability insurance. For database testing, prefer read-only enumeration techniques and avoid write operations unless explicitly required and authorized.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 4 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 4</span>
+            <span class="slide-counter">8 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Stress Testing During Business Hours</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> A penetration tester launches a comprehensive vulnerability scanner configured with maximum threads and aggressive scanning policies against a client's e-commerce platform. The scan is initiated at 2:00 PM on a Friday—peak shopping hours for the retail client. The scanner's aggressive connection requests overwhelm the web server's connection pool, causing a cascade failure that brings down the entire platform, including the payment gateway and inventory management system. Legitimate customers cannot complete purchases for 45 minutes.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The ROE specified "minimize disruption" but did not define specific timing windows. The client is losing approximately ₱150,000 per hour in sales. The scanner was configured by a junior team member without senior review.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>Is this a criminal act or professional negligence? What does "minimize disruption" mean without specific timing agreements? How should scan intensity be calibrated?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 4 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">9 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 4: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>This is considered a <strong>Cybersecurity Attack</strong> under Section 4(d) of RA 10175, specifically a Denial-of-Service (DoS) incident. It also violates the ROE requirement to minimize disruption. While the intent was not malicious, the effect mirrors a criminal attack. The client could pursue civil litigation for business interruption losses. If payment processing was affected, additional violations of the Electronic Commerce Act (RA 8792) may be investigated.</p>
+                <span class="law-reference">RA 10175 - Section 4(d) | RA 8792 - Electronic Commerce Act</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p>Define <strong>specific Timing and Duration</strong> in the ROE, typically performing intrusive tests during off-peak hours (e.g., 2:00 AM - 5:00 AM). Always begin with low-intensity scans and gradually increase only if the system demonstrates stability. Implement rate limiting on scanners. Require senior engineer approval for high-intensity scanning configurations. Establish a direct communication channel with the client's IT team during testing for immediate shutdown if issues arise.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 5 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 5</span>
+            <span class="slide-counter">10 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Accessing Employee Personal Records</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> During an internal network penetration test, the ethical hacker successfully compromises a file server using captured administrative credentials. While documenting findings, they discover a shared folder labeled "HR_Backup_2024" containing Excel spreadsheets with employee home addresses, private mobile numbers, government ID numbers, emergency contact details, and salary information. The folder was not part of the testing scope, but the credentials provided legitimate access. The hacker reviews several files to assess whether this constitutes a "finding" about poor access controls.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The ROE authorized "internal network testing" but did not explicitly mention PII. The hacker copies three sample files to include as evidence in the final report, storing them on their personal laptop for two weeks.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>Does authorized network access justify viewing PII? What are the obligations when encountering sensitive personal data? How should sample evidence be handled?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 5 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">11 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 5: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>This triggers the <strong>Data Privacy Act (RA 10173)</strong>. Accessing sensitive personal information (SPI) without the data subject's consent is a serious violation that can lead to <strong>up to 6 years of imprisonment</strong> and substantial fines. Storing PII on a personal laptop violates data minimization and security principles. Even though the network access was authorized, processing (including copying and storing) PII without a lawful basis constitutes illegal processing under Section 20 of RA 10173.</p>
+                <span class="law-reference">RA 10173 - Data Privacy Act | NPC Circulars</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p>Ensure the ROE <strong>explicitly prohibits or limits access to personally identifiable information (PII)</strong>. If PII is encountered, immediately stop processing the data—do not open, read, or copy files. Report the exposure to the client immediately without including actual data samples. If evidence is absolutely necessary, take screenshots with heavy redaction or describe findings conceptually. Never store client data, especially PII, on personal devices. Implement secure encrypted storage with automatic deletion policies for any required evidence.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 6 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 6</span>
+            <span class="slide-counter">12 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Publicly Disclosing a "Cool" Bug</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> A security researcher discovers a critical authentication bypass flaw in a major Philippine bank's mobile application that allows unauthorized access to account balances and transaction histories. Excited by the technical sophistication of the finding and seeking professional recognition, the researcher takes screenshots demonstrating the vulnerability, obscures some but not all identifying details, and posts them on Twitter/X with a thread explaining how the exploit works. The post goes viral in the cybersecurity community before the bank is notified. The vulnerability is still unpatched and being actively discussed in public forums.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The researcher signed an NDA during a previous unrelated engagement with the bank, though this discovery was independent. The screenshots contain partial API endpoints and internal server names. Copycat attempts begin appearing within hours.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>Where does security research end and reckless disclosure begin? What are the ethical obligations to the public vs. the organization? What are the legal consequences of premature disclosure?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 6 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">13 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 6: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>This is a breach of <strong>Non-Disclosure and Confidentiality agreements</strong>, even if from a previous engagement. It can lead to civil lawsuits for reputation damage, financial losses due to incident response, and loss of professional credentials (e.g., OSCP, CEH revocation). Under RA 10175, publicly facilitating access to vulnerabilities may be interpreted as aiding unauthorized access. The bank could seek injunctive relief and damages. If customer data was exposed through copycat attacks, criminal liability may extend to data privacy violations.</p>
+                <span class="law-reference">Civil Code (Breach of Contract) | RA 10175 - Aiding & Abetting</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p>Follow a <strong>responsible disclosure process</strong>: notify the client privately through their security team or bug bounty program, provide reasonable time for remediation (typically 90 days), and only disclose publicly after the fix is verified and the organization consents. Even without an active contract, ethical standards require protecting the organization and its users. Build reputation through professional channels, not viral posts that endanger systems.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 7 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 7</span>
+            <span class="slide-counter">14 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Penetrating a U.S.-Based Cloud Server</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> A Philippines-based ethical hacker is hired by a Manila-based logistics company to conduct a penetration test. The company's web application is hosted on AWS, and the hacker discovers during reconnaissance that the specific EC2 instance is physically located in an Oregon data center (us-west-2 region). The client has provided a standard local authorization letter, but it makes no mention of cross-border data processing or U.S. legal compliance. The hacker proceeds to test the application, successfully gaining shell access to the Oregon-based server.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The server contains data from U.S. customers. The hacker extracts a configuration file containing database credentials for further testing. The U.S. has no knowledge of the authorized test.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>Does Philippine authorization cover actions executed on foreign soil? What U.S. laws might apply? How do international jurisdictional boundaries affect authorized testing?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 7 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">15 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 7: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>The hacker may have violated the <strong>Computer Fraud and Abuse Act (CFAA)</strong> in the United States. International laws apply when actions cross borders—physically accessing a server in Oregon from Manila subjects the hacker to U.S. federal jurisdiction. The CFAA is notoriously broad and does not recognize foreign authorization letters as legal defense. Extradition treaties between the Philippines and the U.S. could theoretically be invoked for serious cases, though this is rare in ethical hacking contexts.</p>
+                <span class="law-reference">18 U.S.C. § 1030 - CFAA | Extradition Treaties</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p><strong>Verify the physical and legal location of servers</strong> before testing. Ensure the contract explicitly covers <strong>cross-border legal compliance</strong>. For U.S.-based servers, consider whether the client can provide U.S. legal counsel review or whether testing should be restricted to non-U.S. infrastructure. Document the server locations in the ROE and seek specific legal advice when testing affects multiple jurisdictions. Cloud environments require additional diligence regarding data residency.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 8 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 8</span>
+            <span class="slide-counter">16 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Accessing an E-Commerce Payment Gateway</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> A tester is evaluating an e-commerce platform's checkout security. They discover an authentication bypass vulnerability in the payment module that allows them to access the administrative dashboard of the digital payment gateway without credentials. To "prove impact," the tester navigates to recent transactions and views transaction IDs, timestamps, amounts, and partial credit card numbers (first 6 and last 4 digits). They take screenshots and include these in the preliminary findings report.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The payment gateway is a live production system processing real customer payments. The ROE authorized "testing of the e-commerce application" but did not specifically list the payment module as in-scope. The payment processor is a third-party provider.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>When does proving impact become illegal access to financial systems? What regulations govern payment card data? What are the consequences of testing live payment environments?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 8 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">17 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 8: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>This violates the <strong>Electronic Commerce Act (RA 8792)</strong>, which criminalizes gaining unauthorized access to digital records or payment systems. Accessing payment data, even partially masked card numbers, may trigger <strong>Bangko Sentral ng Pilipinas (BSP)</strong> regulations regarding electronic payment security. If the data includes cardholder information, the tester could face scrutiny under PCI-DSS compliance frameworks. The unauthorized access to a third-party payment processor's admin panel constitutes separate criminal activity from the main e-commerce test.</p>
+                <span class="law-reference">RA 8792 - Electronic Commerce Act | BSP Circular 1049</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p>Use <strong>mock data or dedicated testing environments</strong> instead of live production payment systems whenever possible. Payment gateways should have separate sandbox/testing endpoints with synthetic data. If production testing is unavoidable, it must be explicitly authorized by both the merchant AND the payment processor. Never access actual transaction records—demonstrate vulnerabilities using test transactions with the client's cooperation. Report vulnerabilities conceptually rather than with actual financial data screenshots.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 9 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 9</span>
+            <span class="slide-counter">18 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Social Engineering an Unsuspecting Employee</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> As part of a penetration test, the ethical hacker decides to test "human security." They research a mid-level employee on LinkedIn and Facebook, then call the company's main line pretending to be from the IT Help Desk. Using the employee's personal details (spouse's name, recent vacation location) to establish credibility, the hacker convinces the employee to reset their password to "TempPass123!" and provide the temporary MFA code sent to their phone. The hacker then accesses the employee's email and cloud storage.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The ROE authorized "comprehensive security assessment" but only listed "network and application testing" in the methodologies section. The employee is distressed upon learning they were deceived and threatens to resign. The company faces internal morale issues.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>Can broad authorization language justify social engineering? What are the psychological and legal impacts on individual employees? How should human-targeted testing be structured?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 9 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">19 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 9: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>This can be classified as <strong>Identity Theft</strong> or unauthorized access under RA 10175. Impersonating IT staff and using personal information to deceive individuals constitutes fraudulent acquisition of access credentials. The ROE must explicitly specify if social engineering is allowed. Without explicit authorization, the tester could face criminal charges for identity fraud (RA 10175, Section 5) and civil liability for emotional distress and employment disruption. The use of personal data scraped from social media may also violate RA 10173.</p>
+                <span class="law-reference">RA 10175 - Sections 4(a) & 5 | RA 10173</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p>Ensure <strong>Testing Methodologies in the ROE explicitly list social engineering</strong> and physical security testing if they are to be used. Define specific pretexts, target groups (e.g., "random sample of 10 employees"), and psychological safety protocols. Obtain explicit consent from both the organization AND provide advance notice to employees that testing may occur (without revealing specifics). Establish "safe words" or verification procedures employees can use. Debrief targeted employees immediately after testing with support from HR.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 10 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 10</span>
+            <span class="slide-counter">20 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Using a "Forbidden" Exploitation Tool</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> During an authorized penetration test, a hacker decides they need persistent access to properly "map the internal network." They develop and deploy a custom Python-based remote access trojan (RAT) disguised as a legitimate system service. The tool allows them to maintain access to the server even after reboots and bypasses standard authentication mechanisms. The ROE authorized only standard commercial vulnerability scanners (Nessus, Burp Suite Professional) and explicitly prohibited malware deployment or persistence mechanisms.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The custom tool triggers the client's EDR (Endpoint Detection and Response) system, causing a company-wide security alert and emergency incident response. The SOC team spends 12 hours investigating what they believe is an active APT intrusion before learning it was the tester.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>Why would a tester create malware for an authorized test? What distinguishes legitimate tools from illegal malware in this context? Who pays for the incident response costs?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 10 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">21 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 10: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>Use of unauthorized offensive tools or malware is illegal under <strong>RA 10175</strong> (specifically prohibiting the use of malware) and potentially the CFAA if U.S. systems are involved. Creating and deploying a RAT constitutes manufacturing and distribution of malware, regardless of intent. The tester is liable for the incident response costs, business disruption, and potential reputational damage. If the tool spreads beyond the intended target or contains unintended functionality, criminal liability escalates significantly.</p>
+                <span class="law-reference">RA 10175 - Malware Provisions | CFAA - 18 U.S.C. § 1030(a)(5)</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p><strong>Only use tools that are explicitly allowed</strong> within the scope of the agreement. If specialized tools are needed, request written approval before deployment. Never create custom malware or backdoors—use established, commercially available testing frameworks. If persistence is required for testing, use temporary, well-documented methods (e.g., scheduled tasks with known credentials) that can be easily removed. Coordinate with the client's SOC team to whitelist testing activities and avoid costly false positives.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 11 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 11</span>
+            <span class="slide-counter">22 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Recording Office Activities via Webcam</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> While testing an internal network, the ethical hacker identifies an insecure Internet of Things (IoT) device—a smart webcam in the CEO's office that was installed for video conferencing but connected to the general office network. The webcam uses default credentials and is accessible via the internal network without authentication. To "demonstrate the severity of IoT security gaps," the hacker accesses the webcam's feed, records a 5-minute video of the CEO in a private strategy meeting discussing quarterly financial results, and includes the recording in the final report.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The ROE authorized "internal network device assessment" but did not mention cameras or recording devices. The meeting was privileged attorney-client discussion regarding potential litigation. The CEO was unaware of the recording.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>Does proving a vulnerability justify violating personal privacy? What laws protect against unauthorized recording? How should IoT devices be handled differently?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 11 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">23 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 11: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>This violates the <strong>Anti-Photo and Video Voyeurism Act (RA 9995)</strong>. Such actions are severe privacy violations and carry heavy prison sentences (3-7 years) and fines up to ₱500,000. Recording privileged attorney-client communications may constitute obstruction of justice or contempt. Under RA 10175, unauthorized interception of communications is separately criminalized. The tester could face both criminal prosecution and civil damages for invasion of privacy, emotional distress, and breach of confidentiality.</p>
+                <span class="law-reference">RA 9995 - Anti-Voyeurism Act | RA 10175 - Section 4(d)</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p><strong>Avoid testing systems that compromise personal privacy</strong> or record private content without specific, highly regulated consent. For IoT/camera testing, verify device ownership and function before access. If camera access is discovered, document the finding without viewing or recording the feed—simply note that unauthorized access is possible. Never record audio or video of private spaces or meetings. The ROE should explicitly exclude private areas and recording devices, or require specialized legal review if such testing is necessary.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 12 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 12</span>
+            <span class="slide-counter">24 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Exposure of EU Citizen Data</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> A Filipino penetration tester is hired to assess a local luxury hotel chain's reservation system. During testing, they discover an unprotected database backup containing guest records, including passport numbers, nationalities, and contact details of tourists from Germany, France, and Spain who stayed at the hotel over the past two years. The tester copies the database schema and a sample of 50 records to demonstrate the vulnerability to the client, storing the data on an unencrypted external hard drive.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The hotel has not registered with the National Privacy Commission (NPC) as a data processor. The tester's external drive is later stolen from their car. The EU citizens are unaware their data was accessed and copied.
+                </div>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>How does EU law apply to Philippine-based testers? What are the obligations when discovering international citizen data? What constitutes adequate data protection during testing?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 12 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">25 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 12: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>The hacker and the organization must comply with the <strong>General Data Protection Regulation (GDPR)</strong>. GDPR has extraterritorial reach—any processing of EU citizens' personal data by organizations offering goods/services to EU residents is covered. Fines can reach <strong>€20 million or 4% of global annual turnover</strong>. The theft of the unencrypted hard drive constitutes a reportable data breach under GDPR (72-hour notification) and RA 10173. The hotel's failure to register with the NPC adds Philippine regulatory violations.</p>
+                <span class="law-reference">GDPR Articles 3, 32, 33 | RA 10173 - NPC Circular 16-01</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p>Follow <strong>GDPR principles of lawfulness, transparency, and accountability</strong> when handling any data belonging to EU citizens. Minimize data exposure—never copy full databases; use synthetic data for demonstrations. Encrypt all storage devices used for client data (AES-256). Immediately notify the client of the exposure so they can assess GDPR notification obligations. Include GDPR compliance requirements in the testing contract if EU data may be encountered. Secure physical media in locked facilities, never in vehicles or personal bags.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 13 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 13</span>
+            <span class="slide-counter">26 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Using Discovered Vulnerabilities for Profit</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> A bug bounty hunter discovers a logic flaw in an e-commerce platform's promo code system that allows unlimited stacking of discount codes, effectively reducing any cart total to zero. Instead of immediately reporting the vulnerability, the hunter creates a new account, generates ₱85,000 worth of store credit, and purchases a high-end laptop and accessories for "free" to "verify the bug works in a real transaction." They then report the vulnerability, mentioning in passing that they "tested it with a small purchase."
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The terms of the bug bounty program prohibit exploiting vulnerabilities for personal gain. The "purchase" required warehouse picking, shipping logistics, and inventory management resources. The hunter attempts to keep the laptop as "compensation" when the company offers only a standard bounty amount.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>Is "verification" a valid defense for exploitation? At what point does security testing become theft? How should bounty hunters balance proof-of-concept with ethical boundaries?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 13 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">27 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 13: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>This is <strong>exploitation for personal gain</strong>, which is a direct violation of ethical standards and constitutes <strong>theft/fraud</strong> under the Electronic Commerce Act (RA 8792). Using a vulnerability to obtain goods or services without payment is legally indistinguishable from shoplifting or fraud. The violation of the bug bounty program's terms voids any legal protections the hunter might have enjoyed. The company can pursue criminal charges for estafa (swindling) and civil recovery of the laptop and logistics costs.</p>
+                <span class="law-reference">RA 8792 - Electronic Commerce Act | Revised Penal Code - Estafa</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p><strong>Maintain integrity and professionalism</strong>; never exploit a vulnerability for personal gain or malicious purposes. Proof-of-concept should be minimal and non-destructive—demonstrate the flaw without completing transactions or extracting value. In bug bounty programs, follow responsible disclosure guidelines strictly. If you accidentally gain something of value during testing, disclose it immediately and return it. Your reputation and legal safety are worth far more than any single item or "free" service.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 14 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 14</span>
+            <span class="slide-counter">28 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Continuing to Test After the Deadline</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> The ROE clearly states the penetration test ends on Friday at 5:00 PM. At 4:55 PM, the ethical hacker discovers an interesting lead—a potential deserialization vulnerability in the application's authentication module. Rather than stopping and documenting the finding for future investigation, the hacker decides to "just finish this one exploit" and continues working. The exploitation succeeds at 6:30 PM, granting administrative access. The hacker then spends several more hours exploring the system, capturing screenshots, and gathering evidence, finally logging off at 11:45 PM.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The client had announced to their SOC team that testing ended at 5:00 PM. The after-hours activity triggers critical security alerts. The client's incident response team is mobilized for a suspected breach, only discovering hours later that it was the tester working overtime.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>Does finding a "good lead" justify exceeding time boundaries? Who is responsible for the incident response costs? How should testers handle discoveries near the end of an engagement?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 14 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">29 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 14: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>Any activity after the authorized time frame is considered <strong>unauthorized access</strong>. The ROE functions as a temporal license; once it expires, the tester becomes legally indistinguishable from a criminal hacker. The client can press charges under RA 10175 Section 4(a). Additionally, the tester is liable for the costs of the incident response, overtime pay for security staff, and any business disruption caused by the false alarm. Professional liability insurance may not cover actions outside the contracted period.</p>
+                <span class="law-reference">RA 10175 - Section 4(a) | Contract Law (Breach of Agreement)</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p><strong>Strictly adhere to the Timing and Duration</strong> set in the ROE. Implement hard stops in your testing schedule—set alarms and coordinate with team members. If a promising lead is discovered near the deadline, document it thoroughly and include it in the report as "potential vulnerability requiring further authorized testing." If more time is needed, request a formal extension in writing before the original deadline expires. Never assume that "just a few more minutes" is acceptable without explicit client approval.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 15 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 15</span>
+            <span class="slide-counter">30 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Improper Sharing of Threat Intelligence</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> After completing a penetration test for a financial services client, the ethical hacker joins a private Telegram group of local cybersecurity professionals dedicated to "threat intelligence sharing." Without the client's explicit permission, the hacker posts specific details about the vulnerabilities discovered: "Client X has an unpatched CVE-2023-XXXX in their Fortinet firewall, default creds on their MySQL database, and a reflected XSS in their payment portal." The message includes enough detail for other members to identify the client and potentially exploit the unpatched flaws.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The client had signed an NDA specifically prohibiting disclosure of vulnerabilities to third parties. The Telegram group has 400+ members, including competitors and former employees. The vulnerabilities have not yet been fully remediated.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>Is sharing vulnerabilities with "trusted" professionals acceptable? What defines responsible threat intelligence sharing? How do NDAs interact with community knowledge-sharing?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 15 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">31 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 15: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>This could lead to civil penalties under breach of <strong>Confidentiality/NDA</strong> agreements and potentially the Cybersecurity Information Sharing Act (CISA) if U.S. entities are involved. The disclosure exposes the client to active exploitation risk, potentially constituting negligence or reckless endangerment. If the shared information leads to an actual breach, the tester could face civil liability for damages. Under Philippine law, this may violate the confidentiality provisions of RA 10175 regarding unauthorized disclosure of access credentials or security vulnerabilities.</p>
+                <span class="law-reference">Civil Code (Breach of Contract) | RA 10175 - Unauthorized Disclosure</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p>Ensure <strong>any information sharing is done in compliance with authorities and the client's written consent</strong>. Anonymize all data when discussing cases—never include client names, specific IP addresses, or exact CVE details that could identify the target. If sharing is necessary for community defense, obtain explicit written permission from the client specifying what can be shared and with whom. Consider using formal Information Sharing and Analysis Centers (ISACs) rather than informal social media groups. When in doubt, keep client information confidential.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 16 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 16</span>
+            <span class="slide-counter">32 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Accidental Breach of a Shared Server</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> A hacker is authorized to test "Company A," a small marketing agency. Company A uses shared hosting on a server that hosts 47 other websites, including "Company B" (a medical clinic) and "Company C" (a law firm). The tester discovers a Local File Inclusion (LFI) vulnerability in Company A's web application and successfully exploits it to read files on the server. Curious about the server configuration, the tester navigates to adjacent directories and inadvertently views configuration files belonging to Company B, revealing their database connection strings and patient appointment schedules.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The ROE authorized testing of "the web server hosting Company A's application" but did not specify shared hosting risks. Company B's data includes patient names and appointment types, potentially triggering HIPAA-like considerations. The tester took screenshots showing directory structures of all hosted sites.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>Does authorization to test one tenant extend to the underlying infrastructure? What are the obligations when discovering multi-tenant vulnerabilities? How should shared hosting environments be scoped?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 16 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">33 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 16: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>This is <strong>unauthorized access to Company B's systems</strong> under RA 10175. Multi-tenant environments create complex legal boundaries—authorization to test one tenant does not imply authorization to access others' data. Viewing Company B's files (especially medical records) may violate the <strong>Data Privacy Act</strong> regarding sensitive personal information in health contexts. The tester could face criminal charges from Company B independently of their contract with Company A, and civil liability for any disclosure of medical data.</p>
+                <span class="law-reference">RA 10175 - Section 4(a) | RA 10173 - Sensitive Personal Information (Health)</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p><strong>Exercise extreme caution in shared environments</strong>; stop immediately if you realize you have crossed into a third-party system. Before testing, verify hosting architecture—if shared hosting is identified, request either a dedicated testing environment or explicit authorization from the hosting provider. Document the exact scope boundaries in the ROE, specifying that testing is limited to Company A's directories and databases. If lateral movement is possible, report it as a finding without exploiting it further. Notify the client immediately of the shared environment risks and recommend migration to isolated hosting.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 17 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 17</span>
+            <span class="slide-counter">34 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Finding Illegal Content During a Test</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> While searching for data leaks and insecure file storage during an authorized penetration test, the ethical hacker accesses a poorly secured Network Attached Storage (NAS) device. They discover folders containing explicit child exploitation material (CSAM) mixed with legitimate business files. Shocked by the discovery, the hacker continues browsing the directories for 30 minutes, taking detailed notes and screenshots of file timestamps, user accounts with access, and directory structures to "build a case" before contacting anyone.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The hacker's continued browsing could be interpreted as possession or distribution. The client is unaware of the discovery during the 30-minute investigation period. The hacker considers whether to report to the client first or go directly to law enforcement.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>What are the immediate legal obligations upon discovering CSAM? Does "investigating" further create legal liability? Who should be notified first, and how?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 17 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">35 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 17: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>The hacker is in a thin legal line. Under <strong>RA 9775 (Anti-Child Pornography Act)</strong>, possession, viewing, or sharing of CSAM is a serious crime. While discovery during authorized work may be defensible, continued browsing and documentation can be interpreted as willful possession or distribution. Further unauthorized "investigating" could contaminate evidence or lead to charges under voyeurism laws. The hacker must report this but avoid actions that appear to be collecting or distributing the material.</p>
+                <span class="law-reference">RA 9775 - Anti-Child Pornography Act | RA 10175 - Evidence Tampering</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p>The ROE should include a <strong>protocol for reporting illegal findings</strong> to proper authorities or the organization's legal counsel. Upon discovery: (1) Immediately stop accessing the files—do not investigate further, (2) Do not copy, screenshot, or document the illegal content itself, (3) Note only the location and manner of discovery, (4) Report immediately to the client's legal counsel or directly to law enforcement (PNP-Cybercrime Group or NBI), (5) Preserve system state without touching the files. Cooperate fully with investigators but avoid acting as a law enforcement agent.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 18 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 18</span>
+            <span class="slide-counter">36 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Testing a Third-Party SaaS Used by the Client</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> A client asks the ethical hacker to test their "CRM system" as part of a comprehensive security assessment. The client uses Salesforce as their CRM—a third-party Software-as-a-Service (SaaS) platform. The hacker proceeds to attack the Salesforce login page using credential stuffing techniques with a list of common passwords. The attack triggers Salesforce's fraud detection systems, resulting in the client's account being temporarily suspended and investigated for Terms of Service violations.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The client believed they "owned" the CRM system because they paid for it. The Salesforce Terms of Service explicitly prohibit penetration testing without written authorization from Salesforce. The suspension disrupts the client's sales operations for 48 hours.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>Can a client authorize testing of systems they don't technically own? What distinguishes owned infrastructure from licensed cloud services? How should SaaS applications be handled in scoping?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 18 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">37 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 18: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>The client <strong>cannot give permission to hack a system they do not own</strong>. This is a violation of RA 10175 and the SaaS provider's terms. Salesforce (or any third-party SaaS) retains ownership of the infrastructure; the client merely holds a license to use it. Testing without the provider's authorization constitutes unauthorized access. The client may face account termination, legal action from the provider for TOS violations, and the tester could face criminal charges. The tester may also be liable for business disruption losses.</p>
+                <span class="law-reference">RA 10175 - Section 4(a) | SaaS Terms of Service Violations</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p><strong>Verify ownership of the systems in the scope</strong>. If the system is third-party SaaS, explicit permission from that provider is usually required—most major providers (AWS, Azure, Salesforce) have formal penetration testing authorization processes. Request documentation from the client proving they have obtained SaaS provider approval. If testing is not permitted, focus on evaluating the client's configuration, access controls, and integration points rather than attacking the SaaS platform itself. Always review the provider's acceptable use policy before testing cloud services.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 19 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 19</span>
+            <span class="slide-counter">38 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Leaving a Backdoor for "Future Testing"</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> An ethical hacker completes a thorough penetration test of a client's web application. Impressed by their own work and wanting to make the "next year's audit easier," the hacker decides to leave a small PHP web shell disguised as a benign system file (named "backup_validator.php") on the server. The web shell allows them to bypass all authentication and execute commands remotely. The hacker tells themselves they will "remove it before the next test" or that "it's harmless if no one else knows about it." They do not document this in their report or inform the client.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> Six months later, another attacker discovers the web shell through routine scanning and uses it to compromise the server. The client suffers a data breach affecting 10,000 customers. Forensic investigation traces the web shell creation to the original penetration test.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>How does intent affect the legality of leaving backdoors? What are the ethical duties regarding system integrity? Who is liable for the subsequent breach?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 19 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">39 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 19: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>This is a <strong>security breach and unauthorized modification of a system</strong> under RA 10175 Section 4(c). It also violates the ethical duty to avoid causing harm. Leaving a backdoor intentionally creates a vulnerability—courts would view this as malicious activity regardless of stated intent. The tester is civilly and potentially criminally liable for the subsequent breach, including all damages, notification costs, regulatory fines under RA 10173, and reputational harm. Professional insurance likely excludes coverage for intentional acts.</p>
+                <span class="law-reference">RA 10175 - Section 4(c) | Civil Liability (Negligence/Malpractice)</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p><strong>Remove all tools, scripts, and backdoors immediately after the test concludes</strong>. Maintain a detailed inventory of every file uploaded, every account created, and every configuration changed during testing. Provide the client with a "cleanup checklist" as part of the final report. Schedule a post-test verification session with the client to confirm removal. Never assume you will need future access—each engagement should start fresh with new authorizations. Integrity means leaving systems in the same or better security state than you found them.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 20 -->
+    <div class="slide scenario-slide">
+        <div class="slide-header">
+            <span class="scenario-badge">Scenario 20</span>
+            <span class="slide-counter">40 / 42</span>
+        </div>
+        <div class="scenario-content">
+            <h2>Failing to Notify of a Data Breach</h2>
+            <div class="scenario-details">
+                <p class="context">
+                    <strong>The Situation:</strong> During a routine penetration test, the ethical hacker notices unusual outbound traffic from a database server. Upon investigation, they discover that a real attacker has been present in the network for approximately two weeks, slowly exfiltrating customer records through a covert DNS tunnel. The attacker is actively online during the test. The hacker faces a dilemma: report immediately and potentially compromise the penetration test's integrity, or wait until the end of the scheduled test (5 days away) to include it in the comprehensive final report. They choose to wait, documenting the breach meticulously for the final deliverable.
+                </p>
+                <p class="context">
+                    <strong>Complicating Factors:</strong> The breach affects 50,000 customer records including credit card data. The 72-hour notification window under the Data Privacy Act begins ticking when the organization becomes aware. By waiting 5 days, the client misses the regulatory deadline. The real attacker exfiltrates an additional 20,000 records during the delay.
+                </p>
+                <div class="discussion-prompt">
+                    <h4>Discussion Points:</h4>
+                    <p>What takes precedence: the testing schedule or active breach response? What are the legal notification timelines? What should a tester do upon discovering an active adversary?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Answer 20 -->
+    <div class="slide answer-slide">
+        <div class="slide-header">
+            <span class="answer-badge">Answer</span>
+            <span class="slide-counter">41 / 42</span>
+        </div>
+        <div class="answer-content">
+            <h2>Scenario 20: Legal Analysis</h2>
+            <div class="legal-box">
+                <h3>Legal Implication</h3>
+                <p>This violates the <strong>72-hour notification rule</strong> under the Data Privacy Act (RA 10173). Once a data breach is discovered, the National Privacy Commission (NPC) must be notified within 72 hours, and affected data subjects must be informed "without undue delay." By waiting 5 days, the tester and client jointly fail this obligation. The tester could face professional negligence claims and potential charges as an accessory after the fact for concealing a crime (if the attacker is later prosecuted). The additional 20,000 records lost during the delay compound civil liability.</p>
+                <span class="law-reference">RA 10173 - Section 20 (Security of Personal Information) | NPC Circular 16-03</span>
+            </div>
+            <div class="avoid-box">
+                <h3>How to Avoid</h3>
+                <p><strong>Critical vulnerabilities or active breaches must be reported immediately</strong> to the client so they can notify the National Privacy Commission (NPC) in time. Implement an "escalation protocol" in the ROE: if an active breach or critical vulnerability is discovered, testing pauses immediately and the client's designated incident response contact is notified within 1 hour. Do not prioritize report aesthetics over legal compliance or customer safety. The tester should assist the client in containment but avoid contaminating evidence. Document the timeline of discovery and notification carefully.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Closing Slide -->
+    <div class="slide closing-slide">
+        <h2>Activity Complete</h2>
+        <p>Remember: Technical skill must always be matched with legal awareness and ethical discipline. When in doubt, stop, document, and seek legal guidance.</p>
+        
+        <div class="key-takeaways">
+            <div class="takeaway-card">
+                <div class="icon">📝</div>
+                <h4>Document Everything</h4>
+                <p>Written authorization is your legal shield. Verbal agreements are not sufficient defense.</p>
+            </div>
+            <div class="takeaway-card">
+                <div class="icon">🎯</div>
+                <h4>Stay In Scope</h4>
+                <p>Never exceed the ROE boundaries. Scope defines what is legal versus criminal.</p>
+            </div>
+            <div class="takeaway-card">
+                <div class="icon">⚖️</div>
+                <h4>Know the Law</h4>
+                <p>RA 10175, RA 10173, and international laws like GDPR can all apply to your testing.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-hint">Use arrow keys or buttons to navigate</div>
+
+<div class="nav-controls">
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">◀</button>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">▶</button>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    
+    function showSlide(n) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        
+        if (n >= totalSlides) currentSlide = totalSlides - 1;
+        if (n < 0) currentSlide = 0;
+        
+        slides[currentSlide].classList.add('active');
+        
+        // Update progress bar
+        const progress = ((currentSlide + 1) / totalSlides) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+        
+        // Update button states
+        document.getElementById('prevBtn').disabled = currentSlide === 0;
+        document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+    }
+    
+    function changeSlide(n) {
+        currentSlide += n;
+        showSlide(currentSlide);
+    }
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+            changeSlide(1);
+        } else if (e.key === 'ArrowLeft') {
+            changeSlide(-1);
+        }
+    });
+    
+    // Initialize
+    showSlide(0);
+</script>
+
+</body>
+</html>
